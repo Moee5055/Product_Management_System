@@ -71,14 +71,15 @@
     --bg-primary: var(--color-gray-950);
     --bg-secondary: rgba(31, 41, 55, 0.3); /* gray-800/30 */
     --bg-tertiary: rgba(31, 41, 55, 0.5); /* gray-800/50 */
-    --bg-card: rgba(17, 24, 39, 0.5); /* gray-900/50 */
+    --bg-card: rgba(16, 24, 40); /* gray-900 */
+    --input-background: rgba(16, 23, 39);
     --bg-card-dark: rgba(17, 24, 39, 0.3); /* gray-900/30 */
     --bg-card-darker: rgba(17, 24, 39, 0.2); /* gray-900/20 */
     --bg-overlay: rgba(31, 41, 55, 0.3); /* gray-800/30 backdrop-blur */
 
     /* Text Colors */
-    --text-primary: var(--color-white);
-    --text-secondary: var(--color-gray-300);
+    --text-secondary: var(--color-white);
+    --text-primary: var(--color-gray-300);
     --text-muted: var(--color-gray-400);
     --text-placeholder: var(--color-gray-500);
 
@@ -221,7 +222,7 @@
     --font-normal: 400;
     --font-medium: 500;
     --font-semibold: 600;
-    --font-bold: 700;
+    --font-bold: 900;
 
     /* Line Heights */
     --leading-none: 1;
@@ -244,6 +245,8 @@ body {
     line-height: var(--leading-normal);
     margin: 0;
     padding: 0;
+    height: 100vh;
+    overflow: hidden;
 }
 
 /* Utility Classes */
@@ -344,23 +347,23 @@ body {
 }
 
 /* Input Styles */
-.input {
-    background: var(--bg-card);
+input {
+    background: var(--input-background);
     border: 1px solid var(--border-secondary);
     color: var(--text-primary);
-    padding: var(--space-3);
+    padding: var(--space-2);
     border-radius: var(--radius-md);
     transition: var(--transition-colors);
 }
 
-.input::placeholder {
+input::placeholder {
     color: var(--text-placeholder);
 }
 
-.input:focus {
+input:focus {
     outline: none;
-    border-color: var(--focus-purple);
-    box-shadow: 0 0 0 3px var(--focus-purple-ring);
+    border-color: var(--color-gray-500);
+    box-shadow: 0 0 5px 2px var(--color-gray-500);
 }
 
 /* Badge Styles */
@@ -413,4 +416,151 @@ body {
     .card {
         padding: var(--space-4);
     }
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar-container {
+    border: 1px solid var(--border-primary);
+    width: 270px;
+    padding: 20px;
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+}
+
+.sidebar-container,
+.header {
+    background-color: var(--bg-card);
+}
+
+/* Right side container */
+.main-content-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Important: prevents the right container from growing beyond viewport */
+}
+
+/* Header */
+.header {
+    flex-shrink: 0; /* Prevent header from shrinking */
+    border-right: 1px solid var(--border-primary);
+    border-top: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+    display: grid;
+    grid-template-columns: minmax(300px, 500px) 1fr ;
+    align-items: center;
+}
+
+.search-container {
+    padding: 20px;
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 16px 10px 45px;
+    border: 1px solid var(--text-primary);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-icon {
+    position: absolute;
+    top: 38px;
+    left: 33px;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    color: var(--text-primary);
+}
+
+.header-right-side {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+}
+
+.header-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: center;
+}
+
+.header-items p {
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.header-items span {
+    font-size: var(--text-xs);
+    display: block;
+    text-align: center;
+    margin-top: -5px;
+}
+
+.header-right-side-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-left: 10px;
+}
+
+.header-right-side-right .user-profile {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+
+}
+
+.header-right-side-right .rounded-profile {
+    height: 40px;
+    width: 40px;
+    border-radius: 100%;
+    background-color: var(--color-gray-400);
+}
+
+.header-right-side-right .user-profile .user-information p  {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+/* Main content - this is where scrolling happens */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto; /* Enable vertical scrolling only on main content */
+}
+
+/*scroll bar styling/
+.main-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.main-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
 }
