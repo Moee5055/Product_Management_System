@@ -1,5 +1,4 @@
 /* Store Settings Design System CSS Variables */
-
 :root {
     /* Font Family */
     --font-family-primary:
@@ -343,7 +342,7 @@ body {
     backdrop-filter: blur(8px);
     border: 1px solid var(--border-primary);
     border-radius: var(--radius-xl);
-    padding: var(--space-6);
+    padding: var(--space-5);
 }
 
 /* Input Styles */
@@ -364,35 +363,6 @@ input:focus {
     outline: none;
     border-color: var(--color-gray-500);
     box-shadow: 0 0 5px 2px var(--color-gray-500);
-}
-
-/* Badge Styles */
-.badge {
-    padding: var(--space-1) var(--space-3);
-    border-radius: var(--radius-full);
-    font-size: var(--text-sm);
-    font-weight: var(--font-medium);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-}
-
-.badge-active {
-    background: var(--badge-active-bg);
-    color: var(--badge-active-text);
-    border: 1px solid var(--badge-active-border);
-}
-
-.badge-recommended {
-    background: var(--badge-recommended-bg);
-    color: var(--badge-recommended-text);
-    border: 1px solid var(--badge-recommended-border);
-}
-
-.badge-premium {
-    background: var(--badge-premium-bg);
-    color: var(--badge-premium-text);
-    border: none;
 }
 
 /* Hover Effects */
@@ -451,7 +421,8 @@ input:focus {
     border-top: 1px solid var(--border-primary);
     border-bottom: 1px solid var(--border-primary);
     display: grid;
-    grid-template-columns: minmax(300px, 500px) 1fr ;
+    grid-template-columns: minmax(300px, 500px) 1fr;
+    gap: 20px;
     align-items: center;
 }
 
@@ -459,7 +430,6 @@ input:focus {
     padding: 20px;
     position: relative;
     width: 100%;
-    max-width: 450px;
 }
 
 .search-input {
@@ -484,25 +454,33 @@ input:focus {
 }
 
 .header-right-side {
-    flex: 1;
     display: flex;
-    justify-content: space-between;
 }
 
 .header-items {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     align-items: center;
 }
 
-.header-items p {
+.header-right-side .header-items p {
     margin: 0;
     padding: 0;
     font-size: var(--text-2xl);
     font-weight: var(--font-bold);
     text-align: center;
     letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.header-right-side .header-items .text-green {
+    color: var(--color-emerald-400);
+}
+
+.header-right-side .header-items .text-blue {
+    color: var(--color-blue-400);
 }
 
 .header-items span {
@@ -513,18 +491,54 @@ input:focus {
 }
 
 .header-right-side-right {
-    flex: 1;
+    width: 250px;
     display: flex;
     align-items: center;
-    justify-content: space-around;
-    padding-left: 10px;
+    gap: 30px;
+    padding-left: 35px;
+}
+
+.notification-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    top: 3px;
+}
+
+/* Bell Icon */
+.bell-icon {
+    width: 24px;
+    height: 24px;
+    color: #bdc3c7;
+    transition: color 0.2s ease;
+}
+
+.notification-container:hover .bell-icon {
+    color: #ecf0f1;
+}
+
+/* Notification Badge */
+.notification-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    border: 2px solid #2c3e50;
 }
 
 .header-right-side-right .user-profile {
     display: flex;
-    gap: 20px;
+    gap: 15px;
     align-items: center;
-
 }
 
 .header-right-side-right .rounded-profile {
@@ -534,10 +548,15 @@ input:focus {
     background-color: var(--color-gray-400);
 }
 
-.header-right-side-right .user-profile .user-information p  {
-    display: block;
+.header-right-side-right .user-profile .user-information p {
     margin: 0;
     padding: 0;
+    font-size: var(--text-sm);
+}
+
+.header-right-side-right .user-profile .user-information span {
+    font-size: var(--text-xs);
+    display: block;
 }
 
 /* Main content - this is where scrolling happens */
@@ -547,7 +566,6 @@ input:focus {
     overflow-y: auto; /* Enable vertical scrolling only on main content */
 }
 
-/*scroll bar styling/
 .main-content::-webkit-scrollbar {
     width: 8px;
 }

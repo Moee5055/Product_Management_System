@@ -16,18 +16,22 @@
                 <span>Today's Sales</span>
             </div>
             <div>
-                <p>24</p>
+                <p class="text-green">24</p>
                 <span>New Orders</span>
             </div>
             <div>
-                <p>1,234</p>
+                <p class="text-blue">1,234</p>
                 <span>Total Products</span>
             </div>
         </div>
         <div class="header-right-side-right">
             <!-- notification icon -->
-            <div>
-                <i class="fa fa-bell"></i>
+            <div class="notification-container">
+                <svg class="bell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notification-badge">3</span>
             </div>
             <div class="user-profile">
                 <!-- rounded profile -->
