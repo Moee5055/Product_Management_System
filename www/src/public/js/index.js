@@ -1,21 +1,25 @@
-document.querySelector(".upload-btn").addEventListener("click", function () {
-  const input = document.createElement("input");
-  input.type = "file";
-  input.accept = "image/*";
-  input.onchange = function (e) {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const logoCircle = document.querySelector(".logo-circle");
-        logoCircle.style.backgroundImage = `url(${e.target.result})`;
-        logoCircle.style.backgroundSize = "cover";
-        logoCircle.style.backgroundPosition = "center";
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-  input.click();
+const uploadBtn = document.querySelector(".upload-btn");
+
+document.addEventListener("DOMContentLoaded", function () {
+  uploadBtn.addEventListener("click", function () {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.onchange = function (e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const logoCircle = document.querySelector(".logo-circle");
+          logoCircle.style.backgroundImage = `url(${e.target.result})`;
+          logoCircle.style.backgroundSize = "cover";
+          logoCircle.style.backgroundPosition = "center";
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+    input.click();
+  });
 });
 
 // Handle camera icon click
@@ -61,3 +65,14 @@ document.querySelectorAll(".tab-button").forEach((button) => {
     document.getElementById(tabId).classList.add("active");
   });
 });
+
+const btn = document.getElementById("toogle-btn");
+
+// Toggle sidebar collapse
+function toggleSidebar() {
+  console.log("clicked");
+  const sidebar = document.getElementById("sidebar");
+  sidebar.classList.toggle("collapsed");
+}
+
+btn.addEventListener("click", toggleSidebar);
