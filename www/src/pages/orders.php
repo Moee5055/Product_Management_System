@@ -1,3 +1,0 @@
-<div>
-    Orders page
-</div>
