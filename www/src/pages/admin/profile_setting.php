@@ -1,3 +1,6 @@
+<?php session_start();
+if (isset($_SESSION['admin_login_status']) == false) header("location: /pages/admin_login.php") ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,9 +16,9 @@
 
 <body>
     <div class="container">
-        <?php include "../sidebar.php"; ?>
+        <?php include "../../sidebar.php"; ?>
         <div class="main-content-container">
-            <?php include "../header.php"; ?>
+            <?php include "../../header.php"; ?>
             <main class="main-content">
                 <!-- Header Section -->
                 <div class="store-setting-header">

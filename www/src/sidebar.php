@@ -29,7 +29,7 @@ $current_page = basename($_SERVER['PHP_SELF'])
     <!-- Navigation Menu -->
     <nav class="nav-menu">
         <div class="nav-item">
-            <a href="/index.php" class="nav-link <?php echo ($current_page == 'index.php') ? 'active' : ''; ?>">
+            <a href="/pages/admin/" class="nav-link <?php echo ($current_page == 'index.php') ? 'active' : ''; ?>">
                 <div class="nav-link-content">
                     <svg class="nav-icon" viewBox="0 0 24 24">
                         <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
@@ -40,7 +40,7 @@ $current_page = basename($_SERVER['PHP_SELF'])
         </div>
 
         <div class="nav-item">
-            <a href="/pages/orders_mgmt.php" class="nav-link <?php echo ($current_page == 'orders.php') ? 'active' : ''; ?>">
+            <a href="/pages/admin/orders_mgmt.php" class="nav-link <?php echo ($current_page == 'orders.php') ? 'active' : ''; ?>">
                 <div class="nav-link-content">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart-icon lucide-shopping-cart">
                         <circle cx="8" cy="21" r="1" />
@@ -53,7 +53,7 @@ $current_page = basename($_SERVER['PHP_SELF'])
         </div>
 
         <div class="nav-item">
-            <a href="/pages/product_mgmt.php" class="nav-link <?php echo ($current_page == 'products.php') ? 'active' : ''; ?>">
+            <a href="/pages/admin/product_mgmt.php" class="nav-link <?php echo ($current_page == 'products.php') ? 'active' : ''; ?>">
                 <div class="nav-link-content">
                     <svg class="nav-icon" viewBox="0 0 24 24">
                         <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
@@ -64,7 +64,7 @@ $current_page = basename($_SERVER['PHP_SELF'])
         </div>
 
         <div class="nav-item">
-            <a href="/pages/customer_mgmt.php" class="nav-link <?php echo ($current_page == 'customers.php') ? 'active' : ''; ?>">
+            <a href="/pages/admin/customer_mgmt.php" class="nav-link <?php echo ($current_page == 'customers.php') ? 'active' : ''; ?>">
                 <div class="nav-link-content">
                     <svg class="nav-icon" viewBox="0 0 24 24">
                         <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
@@ -75,7 +75,7 @@ $current_page = basename($_SERVER['PHP_SELF'])
         </div>
 
         <div class="nav-item">
-            <a href="/pages/reports.php" class="nav-link <?php echo ($current_page == 'reports.php') ? 'active' : ''; ?>">
+            <a href="/pages/admin/reports.php" class="nav-link <?php echo ($current_page == 'reports.php') ? 'active' : ''; ?>">
                 <div class="nav-link-content">
                     <svg class="nav-icon" viewBox="0 0 24 24">
                         <path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z" />
@@ -86,7 +86,7 @@ $current_page = basename($_SERVER['PHP_SELF'])
         </div>
 
         <div class="nav-item">
-            <a href="/pages/profile_setting.php" class="nav-link <?php echo ($current_page == 'profile_settings.php') ? 'active' : ''; ?>">
+            <a href="/pages/admin/profile_setting.php" class="nav-link <?php echo ($current_page == 'profile_settings.php') ? 'active' : ''; ?>">
                 <div class="nav-link-content">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings-icon lucide-settings">
                         <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />

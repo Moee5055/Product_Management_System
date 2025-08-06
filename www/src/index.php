@@ -15,7 +15,7 @@
         <?php include "sidebar.php"; ?>
         <div class="main-content-container">
             <?php include "header.php"; ?>
-            <h2>Hello, Welcome to Vendor Dashboard.</h2>
+            <h2>Hello, Welcome to Guitar House</h2>
         </div>
     </div>
     <script type="module" src="public/js/index.js"></script>

@@ -11,7 +11,10 @@ services:
     environment:
       - APACHE_DOCUMENT_ROOT=/var/www/html
     networks:
-      - lamp-network
+      - guitar-network
+    command: >
+     bash -c "docker-php-ext-install mysqli
+     && apache2-foreground"
 
   mysql:
     image: mysql:latest
@@ -24,7 +27,7 @@ services:
     volumes:
       - guitar-house-data:/var/lib/mysql
     networks:
-      - lamp-network
+      - guitar-network
 
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
@@ -37,11 +40,11 @@ services:
     depends_on:
       - mysql
     networks:
-      - lamp-network
+      - guitar-network
 
 volumes:
   guitar-house-data:
 
 networks:
-  lamp-network:
+  guitar-network:
     driver: bridge
